@@ -319,7 +319,17 @@ const BlogForm = ({
                                 <div className="grid grid-cols-12 gap-4">
                                     <div className="col-span-12 mt-4">
                                         <div className="space-y-3">
-                                            <CoverImageUpload<BlogFormProps> name="image_th" control={control} watch={watch} current={item.current_th} setValue={setValue} defaultValue={item.image_th} errors={errors} lang="TH"/>
+                                            <CoverImageUpload<BlogFormProps> 
+                                                name="image_th" 
+                                                control={control} 
+                                                watch={watch} 
+                                                current={item.current_th} 
+                                                setValue={setValue} 
+                                                defaultValue={item.image_th} 
+                                                errors={errors} 
+                                                lang="TH"
+                                                width="100%"
+                                            />
                                         </div>
                                     </div>
                                     <div className="col-span-12">
