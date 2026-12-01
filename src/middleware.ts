@@ -6,7 +6,6 @@ const intlMiddleware = createMiddleware(routing);
 
 export default function middleware(req: NextRequest) {
     const { pathname } = req.nextUrl;
-    const hostname = req.nextUrl.hostname
 
     // 🔒 อย่าให้ next-intl จับไฟล์ระบบ
     if (
@@ -18,14 +17,17 @@ export default function middleware(req: NextRequest) {
 
     const response = intlMiddleware(req);
 
-    // 🔥 remove :3000
+    // Check the redirect target: the request host can be localhost behind a proxy.
     const location = response?.headers.get('location');
 
-    if (location && hostname !== 'localhost') {
-        response.headers.set(
-            'location',
-            location.replace(':3000', '')
-        );
+    if (location) {
+        const redirectUrl = new URL(location, req.url);
+        const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(redirectUrl.hostname);
+
+        if (!isLocal && redirectUrl.port === '3000') {
+            redirectUrl.port = '';
+            response.headers.set('location', redirectUrl.toString());
+        }
     }
 
     return response;
